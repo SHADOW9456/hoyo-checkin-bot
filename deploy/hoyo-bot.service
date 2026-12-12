@@ -1,0 +1,24 @@
+[Unit]
+Description=HoYoLAB daily check-in Discord bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=hoyobot
+Group=hoyobot
+WorkingDirectory=/opt/hoyo-bot
+ExecStart=/opt/hoyo-bot/venv/bin/python /opt/hoyo-bot/bot.py
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=10
+
+# 安全性限制：機器人只能寫入 data 資料夾
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/hoyo-bot/data
+
+[Install]
+WantedBy=multi-user.target

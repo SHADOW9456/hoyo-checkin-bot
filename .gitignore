@@ -1,0 +1,12 @@
+# 機密：Token 與加密金鑰
+.env
+
+# 資料庫（所有人的 Cookie）
+data/
+*.db
+*.db-journal
+
+__pycache__/
+*.pyc
+.venv/
+venv/
